@@ -56,4 +56,8 @@ Script to clean, compile, and run the Java application using Maven.
 sh ./execute.sh
 ```
 
+We added as well a all-in-one .bat file to run it on Windows (you must have Maven and Java properly installed and available in your PATH): 
+```bash
+execute.bat
+```
 ---
