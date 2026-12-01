@@ -55,7 +55,7 @@ import java.time.Duration;
 import java.time.Instant;
 
 public class Mine extends Application implements Embedable{
-    private static final java.util.logging.Logger logger = LogManager.getLogger(Mine.class);
+    private static final Logger logger = LogManager.getLogger(Mine.class);
 	private Stage primaryStage;
 	private static final long serialVersionUID = 1L;
 

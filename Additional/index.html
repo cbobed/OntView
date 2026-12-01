@@ -1,0 +1,698 @@
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>OntView</title>
+	<style>
+		/* Base resets */
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+	
+		html,
+		body {
+			background: #f9f9f9;
+			height: 100%;
+			width: 100%;
+		}
+	
+		body {
+			font-family: 'DejaVu Sans', sans-serif;
+			padding: 20px;
+			line-height: 1.6;
+		}
+
+		code {
+			font-size: 1rem;
+		}
+	
+		h1 {
+			text-align: center;
+			font-size: 2rem;
+			margin-bottom: 1rem;
+		}
+	
+		h3,
+		h4 {
+			margin-top: 1.5rem;
+			margin-bottom: 0.5rem;
+		}
+	
+		h3 {
+			font-size: 1.5rem;
+		}
+	
+		h4 {
+			font-size: 1.25rem;
+		}
+	
+		p {
+			margin-bottom: 1rem;
+		}
+	
+		dl {
+			margin: 0 0 2rem;
+			width: 100%;
+		}
+	
+		ul {
+			list-style: disc;
+			margin-left: 1.5rem;
+			margin-bottom: 1rem;
+		}
+	
+		a {
+			color: #007acc;
+			word-break: break-all;
+		}
+	
+		hr {
+			border: none;
+			border-top: 1px solid lightgray;
+			margin: 2rem 0;
+		}
+	
+		/* Reusable flex figures */
+		.figures {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			justify-content: space-between;
+			width: 100%;
+			margin-bottom: 2rem;
+		}
+	
+		.figures figure {
+			flex: 1 1 calc(20% - 10px);
+			text-align: center;
+			padding: 10px;
+			border: 2px solid #000;
+			border-radius: 8px;
+			background: transparent;
+		}
+	
+		.figures img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+	
+		@media (max-width: 1200px) {
+			.figures figure {
+				flex: 1 1 calc(33.333% - 10px);
+			}
+		}
+	
+		@media (max-width: 800px) {
+			.figures figure {
+				flex: 1 1 calc(50% - 10px);
+			}
+		}
+	
+		@media (max-width: 500px) {
+			.figures figure {
+				flex: 1 1 100%;
+			}
+		}
+	
+		/* Columns and arrow */
+		.columns {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 40px;
+			justify-content: center;
+			align-items: center;
+		}
+	
+		.column {
+			flex: 1 1 0;
+			max-width: 50%;
+			min-width: 200px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 20px;
+		}
+	
+		.column img {
+			width: 100%;
+			height: auto;
+			border: 2px solid #000;
+		}
+	
+		.arrow {
+			font-size: 5rem;
+			font-weight: 200;
+			line-height: 1;
+			color: black;
+			align-self: center;
+		}
+	</style>
+</head>
+
+<body>
+
+<div align=center><h1>OntView &quot;What you See is What you Mean&quot;<br /></h1></div>
+
+<p>This page contains the additional material results for the paper
+&quot;OntView: What you See is What you Mean&quot;.
+
+<dl>
+	<dt> <h3> Dataset Details </h3> </dt> 
+	<hr style="border: 1px solid lightgray; margin-bottom: 20px;">
+	<dd> 
+		<ul> 
+			<li> DBpedia: <a href="/ontology/dbpedia_3.8.owl" 
+				target="_blank">/ontology/dbpedia_3.8.owl</a></li> 
+			<li> Personas ontology: <a href="http://blankdots.com/open/personasonto.owl"
+				target="_blank">http://blankdots.com/open/personasonto.owl</a></li>
+			<li> Prot&eacute;g&eacute; pizza: <a href="https://protege.stanford.edu/ontologies/pizza/pizza.owl" 
+				target="_blank">https://protege.stanford.edu/ontologies/pizza/pizza.owl</a>
+			<li> Prot&eacute;g&eacute; koala: <a href="https://protege.stanford.edu/ontologies/koala.owl"
+				target="_blank">https://protege.stanford.edu/ontologies/koala.owl</a>
+			<li> Proyectos (anonymized link for reviewing purposes)
+		</ul>  
+	</dd>
+	<hr style="border: 1px solid lightgray; margin-top: 20px">
+	<dt> <h3> Code </h3> </dt> 
+	<hr style="border: 1px solid lightgray; margin-bottom: 20px;">
+	<dd> <ul> <li> All the code we have used in the project can be found in the anonymized github project that is hosting this page. 
+		<br> We have used the KCE code from Peroni, S., Motta, E., d'Aquin, M. (2008), which can be found at
+		 <a href="https://github.com/essepuntato/KCE" target="_blank">https://github.com/essepuntato/KCE</a>, 
+		last accessed 1st December 2026.
+	</li></ul> </dd>
+	<hr style="border: 1px solid lightgray; margin-top: 20px;">
+
+
+	<dt> <h3> Ontologies visualization </h3> </dt> 
+	<p>
+		OntView, OntoGraf, OWLGrEd, OWLViz and WebVOWL are all capable of loading each ontology listed in the Data Set section;
+		however, OWLViz is unable to display any of these ontologies in their entirety.
+	</p>
+
+	<dd>
+		<dl>
+			<dt>
+				<h4> First Ontology: <code>DBpedia_3.8.owl</code> </h4>
+			</dt>
+				The <code>DBpedia_3.8.owl</code> ontology comprises approximately 450 classes and nearly 10,000 axioms, which qualifies it as an ontology of
+				considerable size. OntoGraf could not be captured in its entirety as an image because it lacks both an export-to-image
+				function and a sufficiently powerful zoom mechanism to allow manual snapshotting of the full graph.
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OntView</strong></figcaption><a href="./ontologiesOntView/OntView/DBpedia.png"><img
+							src="./ontologiesOntView/OntView/DBpedia.png" alt="OntView DBpedia"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>OntoGraf</strong></figcaption><a href="./ontologiesOntView/OntoGraf/DBpedia.png"><img
+							src="./ontologiesOntView/OntoGraf/DBpedia.png" alt="OntoGraf DBpedia"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>OWLViz</strong></figcaption><a href="./ontologiesOntView/OWLViz/DBpedia.png"><img
+							src="./ontologiesOntView/OWLViz/DBpedia.png" alt="OWLViz DBpedia"></a>
+				</figure>
+			</div>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OWLGrEd</strong></figcaption><a href="./ontologiesOntView/OWLGrEd/DBpediaPartOfIt.png"><img
+							src="./ontologiesOntView/OWLGrEd/DBpediaPartOfIt.png" alt="OWLGrEd DBpedia"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>WebVOWL</strong></figcaption><a href="./ontologiesOntView/WebVOWL/DBpedia.png"><img
+							src="./ontologiesOntView/WebVOWL/DBpedia.png" alt="WebVOWL DBpedia"></a>
+				</figure>
+			</div>
+		</dl>
+		<hr style="border: 1px solid lightgray; margin: 20px 0;">
+		<dl>
+			<dt>
+				<h4> Second Ontology: <code>personasonto.owl</code> </h4>
+			</dt>
+			<p>
+				The <code>personasonto.owl</code> ontology contains 53 classes and 530 axioms, making it a relatively compact ontology. Its
+				modest size ensures quick loading and smooth interaction across different visualization tools, and it serves as the
+				sole ontology supported by WebVOWL in our experiments due to its inclusion in WebVOWL's internal dataset.
+			</p>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OntView</strong></figcaption>
+					<a href="./ontologiesOntView/OntView/personasonto.png">
+						<img src="./ontologiesOntView/OntView/personasonto.png" alt="OntView Personas Ontology">
+					</a>
+				</figure>
+				<figure>
+					<figcaption><strong>OntoGraf</strong></figcaption>
+					<a href="./ontologiesOntView/OntoGraf/personasonto.png">
+						<img src="./ontologiesOntView/OntoGraf/personasonto.png" alt="OntoGraf Personas Ontology">
+					</a>
+				</figure>
+				<figure>
+					<figcaption><strong>OWLViz</strong></figcaption>
+					<a href="./ontologiesOntView/OWLViz/personasonto.png">
+						<img src="./ontologiesOntView/OWLViz/personasonto.png" alt="OWLViz Personas Ontology">
+					</a>
+				</figure>
+			</div>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OWLGrEd</strong></figcaption>
+					<a href="./ontologiesOntView/OWLGrEd/personasont.png">
+						<img src="./ontologiesOntView/OWLGrEd/personasont.png" alt="OWLGrEd Personas Ontology">
+					</a>
+				</figure>
+				<figure>
+					<figcaption><strong>WebVOWL</strong></figcaption>
+					<a href="./ontologiesOntView/WebVOWL/personasonto.png">
+						<img src="./ontologiesOntView/WebVOWL/personasonto.png" alt="WebVOWL Personas Ontology">
+					</a>
+				</figure>
+			</div>
+		</dl>
+		<hr style="border: 1px solid lightgray; margin: 20px 0;">
+		<dl>
+			<dt>
+				<h4> Third Ontology: <code>pizza.owl</code> </h4>
+			</dt>
+			<p>
+				The <code>pizza.owl</code> ontology contains 100 classes and 801 axioms, representing a mid-sized model that remains
+				responsive across visualization tools. Note that with OWLGrEd it was not possible to capture the ontology in its
+				entirety without losing the textual annotations; for this reason, the OWLGrEd rendering omits the text content in
+				the image.
+			</p>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OntView</strong></figcaption><a href="./ontologiesOntView/OntView/pizza.png"><img
+							src="./ontologiesOntView/OntView/pizza.png" alt="OntView Pizza Ontology"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>OntoGraf</strong></figcaption><a href="./ontologiesOntView/OntoGraf/pizza.png"><img
+							src="./ontologiesOntView/OntoGraf/pizza.png" alt="OntoGraf Pizza Ontology"></a>
+				</figure>
+			</div>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OWLViz</strong></figcaption><a href="./ontologiesOntView/OWLViz/pizza.png"><img
+							src="./ontologiesOntView/OWLViz/pizza.png" alt="OWLViz Pizza Ontology"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>OWLGrEd</strong></figcaption><a href="./ontologiesOntView/OWLGrEd/pizza.png"><img
+							src="./ontologiesOntView/OWLGrEd/pizza.png" alt="OWLGrEd Pizza Ontology"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>WebVOWL</strong></figcaption><a href="./ontologiesOntView/WebVOWL/pizza.png"><img
+							src="./ontologiesOntView/WebVOWL/pizza.png" alt="WebVOWL Pizza Ontology"></a>
+				</figure>
+			</div>
+		</dl>
+		<hr style="border: 1px solid lightgray; margin: 20px 0;">
+		<dl>
+			<dt>
+				<h4> Fourth Ontology: <code>koala.owl</code> </h4>
+			</dt>
+			<p>
+				The <code>koala.owl</code> ontology is very small, containing only 21 classes and 71 axioms. Despite its compact size,
+				it clearly differentiates the various ontology elements and illustrates how each visualization tool renders those
+				elements.
+			</p>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OntView</strong></figcaption><a href="./ontologiesOntView/OntView/koala.png"><img
+							src="./ontologiesOntView/OntView/koala.png" alt="OntView Koala Ontology"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>OntoGraf</strong></figcaption><a href="./ontologiesOntView/OntoGraf/koala.png"><img
+							src="./ontologiesOntView/OntoGraf/koala.png" alt="OntoGraf Koala Ontology"></a>
+				</figure>
+			</div>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OWLViz</strong></figcaption><a href="./ontologiesOntView/OWLViz/koala.png"><img
+							src="./ontologiesOntView/OWLViz/koala.png" alt="OWLViz Koala Ontology"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>OWLGrEd</strong></figcaption><a href="./ontologiesOntView/OWLGrEd/koala.png"><img
+							src="./ontologiesOntView/OWLGrEd/koala.png" alt="OWLGrEd Koala Ontology"></a>
+				</figure>
+				<figure>
+					<figcaption><strong>WebVOWL</strong></figcaption><a href="./ontologiesOntView/WebVOWL/koala.png"><img
+							src="./ontologiesOntView/WebVOWL/koala.png" alt="WebVOWL Koala Ontology"></a>
+				</figure>
+			</div>
+		</dl>
+		<dl>
+			<dt>
+				<h4> Fifth Ontology: <code>proyectos.owl</code> </h4>
+			</dt>
+			<p>
+				The <code>proyectos.owl</code> ontology is quite compact—just five classes and 48 axioms—yet it offers a clear depiction of elements
+				across different visualizers, showing exactly how each tool represents them. Our aim is to compare the visual languages
+				used by various ontology viewers when presenting a small but semantically rich ontology, and to determine which one is
+				the most intuitive, concise, and clear. The underlying idea is that by examining the ontology—without needing in-depth
+				knowledge of the graphical conventions or color semantics—you should be able to infer the Description Logic definition
+				of each term.
+			</p>
+
+			<p>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OntView</strong></figcaption>
+					<a href="./ontologiesOntView/OntView/proyectos.png">
+						<img src="./ontologiesOntView/OntView/proyectos.png" alt="OntView Proyectos Ontology">
+					</a>
+				</figure>
+				<figure>
+					<figcaption><strong>OWLViz</strong></figcaption>
+					<a href="./ontologiesOntView/OWLViz/proyectos.png">
+						<img src="./ontologiesOntView/OWLViz/proyectos.png" alt="OWLViz Proyectos Ontology">
+					</a>
+				</figure>
+			</div>
+			<div class="figures">
+				<figure>
+					<figcaption><strong>OntoGraf</strong></figcaption>
+					<a href="./ontologiesOntView/OntoGraf/proyectos.png">
+						<img src="./ontologiesOntView/OntoGraf/proyectos.png" alt="OntoGraf Proyectos Ontology">
+					</a>
+				</figure>
+				<figure>
+					<figcaption><strong>OWLGrEd</strong></figcaption>
+					<a href="./ontologiesOntView/OWLGrEd/proyectos.png">
+						<img src="./ontologiesOntView/OWLGrEd/proyectos.png" alt="OWLGrEd Proyectos Ontology">
+					</a>
+				</figure>
+				<figure>
+					<figcaption><strong>WebVOWL</strong></figcaption>
+					<a href="./ontologiesOntView/WebVOWL/proyectos.png">
+						<img src="./ontologiesOntView/WebVOWL/proyectos.png" alt="WebVOWL Proyectos Ontology">
+					</a>
+				</figure>
+			</div>
+		
+			</p>
+		</dl>
+	</dd>
+
+	<dt>
+		<h3> Summarization algorithms </h3>
+	</dt>
+	<p>
+		As ontologies grow in size and complexity, understanding their full structure can become challenging. Large models
+		often introduce an overload of information, making it easy to lose sight of the most critical concepts and
+		relationships. To address this, OntView offers three automated summarization techniques—KCE, PageRank, and
+		RDFRank—that extract the most relevant portions of an ontology. In addition, a manual selection function allows
+		users to choose which nodes to display, although that feature is not covered on this page.
+	</p>
+	<dd>
+		<dl>
+			<dt>
+				<h4> KCE </h4>
+			</dt>
+			<p>
+				KCE (Key Concept Extraction) ranks concepts by combining cognitive, statistical, and topological measures, then selects
+				the top n most relevant concepts. Currently, it only handles named concepts, so extending its metrics to incorporate
+				anonymous classes would further enhance its coverage.
+			</p>
+			<dt>
+				<h4> PageRank & RDFRank </h4>
+			</dt>
+			<p>
+				PageRank/RDFRank n applies graph-centrality measures to an ontology's class taxonomy by running the PageRank algorithm
+				over RDF triples. The two variants differ in how they treat edge direction: PageRank treats the graph as directed, while
+				RDFRank treats it as undirected (bidirectional). Both techniques can also assess the importance of anonymous classes.
+			</p>
+			<ul>
+				<li> 
+					<strong><code>DBpedia_3.8.owl</code></strong>
+				</li>
+			</ul>
+			<div class="columns">
+				<figure class="column">
+					<figcaption><strong>Before summarization</strong></figcaption>
+					<a href="./ontologiesOntView/OntView/DBpedia.png">
+						<img src="./ontologiesOntView/OntView/DBpedia.png" alt="Before summarization">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<div class="column">
+					<figure>
+						<figcaption><strong>KCE with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/DBpediaKCE20.png">
+							<img src="./ontologiesOntView/OntView/DBpediaKCE20.png" alt="KCE with 20 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>PageRank with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/DBpediaPR20.png">
+							<img src="./ontologiesOntView/OntView/DBpediaPR20.png" alt="PageRank with 20 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>RDFRank with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/DBpediaRR20.png">
+							<img src="./ontologiesOntView/OntView/DBpediaRR20.png" alt="RDFRank with 20 nodes">
+						</a>
+					</figure>
+				</div>
+			</div>
+
+			<hr style="border: 1px solid lightgray; margin: 20px 0;">
+			<ul>
+				<li><strong><code>personasonto.owl</code></strong></li>
+			</ul>
+			
+			<div class="columns">
+				<figure class="column">
+					<figcaption><strong>Before summarization</strong></figcaption>
+					<a href="./ontologiesOntView/OntView/personasonto.png">
+						<img src="./ontologiesOntView/OntView/personasonto.png" alt="Before summarization">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<div class="column">
+					<figure>
+						<figcaption><strong>KCE with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/personasontoKCE20.png">
+							<img src="./ontologiesOntView/OntView/personasontoKCE20.png" alt="KCE with 20 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>PageRank with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/personasontoPR20.png">
+							<img src="./ontologiesOntView/OntView/personasontoPR20.png" alt="PageRank with 20 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>RDFRank with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/personasontoRR20.png">
+							<img src="./ontologiesOntView/OntView/personasontoRR20.png" alt="RDFRank with 20 nodes">
+						</a>
+					</figure>
+				</div>
+			</div>
+
+			<hr style="border: 1px solid lightgray; margin: 20px 0;">
+			<ul>
+				<li><strong><code>pizza.owl</code></strong></li>
+			</ul>
+			<div class="columns">
+				<figure class="column">
+					<figcaption><strong>Before summarization</strong></figcaption>
+					<a href="./ontologiesOntView/OntView/pizza.png">
+						<img src="./ontologiesOntView/OntView/pizza.png" alt="Before summarization">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<div class="column">
+					<figure>
+						<figcaption><strong>KCE with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/pizzaKCE20.png">
+							<img src="./ontologiesOntView/OntView/pizzaKCE20.png" alt="KCE with 20 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>PageRank with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/pizzaPR20.png">
+							<img src="./ontologiesOntView/OntView/pizzaPR20.png" alt="PageRank with 20 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>RDFRank with 20 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/pizzaRR20.png">
+							<img src="./ontologiesOntView/OntView/pizzaRR20.png" alt="RDFRank with 20 nodes">
+						</a>
+					</figure>
+				</div>
+			</div>
+
+			<hr style="border: 1px solid lightgray; margin: 20px 0;">
+			<ul>
+				<li><strong><code>koala.owl</code></strong></li>
+			</ul>
+			<div class="columns">
+				<figure class="column">
+					<figcaption><strong>Before summarization</strong></figcaption>
+					<a href="./ontologiesOntView/OntView/koala.png">
+						<img src="./ontologiesOntView/OntView/koala.png" alt="Before summarization">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<div class="column">
+					<figure>
+						<figcaption><strong>KCE with 10 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/koalaKCE10.png">
+							<img src="./ontologiesOntView/OntView/koalaKCE10.png" alt="KCE with 10 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>PageRank with 10 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/koalaPR10.png">
+							<img src="./ontologiesOntView/OntView/koalaPR10.png" alt="PageRank with 10 nodes">
+						</a>
+					</figure>
+					<figure>
+						<figcaption><strong>RDFRank with 10 nodes</strong></figcaption>
+						<a href="./ontologiesOntView/OntView/koalaRR10.png">
+							<img src="./ontologiesOntView/OntView/koalaRR10.png" alt="RDFRank with 10 nodes">
+						</a>
+					</figure>
+				</div>
+			</div>
+
+			</div>
+			<hr style="border: 1px solid lightgray; margin: 20px 0;">
+		</dl>
+	</dd>
+
+	<dt>
+		<h3> Detailed expansion </h3>
+	</dt>
+	<p>
+		OntView lets users control how much of a node's subtree is expanded or collapsed at each step by specifying a percentage
+		of its descendants to show or hide. That percentage is applied locally to each node's descendants, but set globally for
+		the whole view. The system's selection logic is modular, and currently supports three strategies for choosing which
+		descendants to show or hide next:
+		<ul>
+			<li>
+				<strong>RDFRank:</strong> Rank all descendants by a relevance score (e.g. RDFRank) and select the top or bottom percentage, regardless of their
+				depth.
+			</li>
+		</ul>
+		<ul>
+			<li>
+				<strong>RDFRank + level left-right:</strong> Fill or empty levels in the hierarchy from the top down (left to right), prioritizing the most general (higher-level)
+				descendants (using RDFRank).
+			</li>
+		</ul>
+		<ul>
+			<li>
+				<strong>RDFRank + level right-left:</strong> Fill or empty levels from the bottom up (right to left), prioritizing the most specific (deeper) descendants (using 
+				RDFRank).
+			</li>
+		</ul>
+		<p>
+			The <code>pizza.owl</code> ontology was used to demonstrate these techniques, with the <strong>Thing</strong> node
+			selected for applying the percentage.
+		</p>
+
+	</p>
+	<dd>
+		<dl>
+			
+			<ul>
+				<li>
+					<strong>RDFRank</strong>
+				</li>
+			</ul>
+			<div class="columns">
+				<figure class="column">
+					<figcaption><strong>Ontology at 10%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza10Global.png">
+						<img src="./ontologiesOntView/slider/pizza10Global.png" alt="Ontology at 10%">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<figure class="column">
+					<figcaption><strong>Ontology at 30%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza30Global.png">
+						<img src="./ontologiesOntView/slider/pizza30Global.png" alt="Ontology at 30%">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<figure class="column">
+					<figcaption><strong>Ontology at 50%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza50Global.png">
+						<img src="./ontologiesOntView/slider/pizza50Global.png" alt="Ontology at 50%">
+					</a>
+				</figure>
+			</div>
+			<hr style="border: 1px solid lightgray; margin: 20px 0;">
+
+			<ul>
+				<li>
+					<strong>RDFRank + level left-right</strong>
+				</li>
+			</ul>
+			<div class="columns">
+				<figure class="column">
+					<figcaption><strong>Ontology at 10%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza10.png">
+						<img src="./ontologiesOntView/slider/pizza10.png" alt="Ontology at 10%">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<figure class="column">
+					<figcaption><strong>Ontology at 30%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza30.png">
+						<img src="./ontologiesOntView/slider/pizza30.png" alt="Ontology at 30%">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<figure class="column">
+					<figcaption><strong>Ontology at 50%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza50.png">
+						<img src="./ontologiesOntView/slider/pizza50.png" alt="Ontology at 50%">
+					</a>
+				</figure>
+			</div>
+			
+			<hr style="border: 1px solid lightgray; margin: 20px 0;">
+
+			<ul>
+				<li>
+					<strong>RDFRank + level right-left</strong>
+				</li>
+			</ul>
+			<div class="columns">
+				<figure class="column">
+					<figcaption><strong>Ontology at 10%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza10RL.png">
+						<img src="./ontologiesOntView/slider/pizza10RL.png" alt="Ontology at 10% RL">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<figure class="column">
+					<figcaption><strong>Ontology at 30%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza30RL.png">
+						<img src="./ontologiesOntView/slider/pizza30RL.png" alt="Ontology at 30% RL">
+					</a>
+				</figure>
+				<span class="arrow">➡</span>
+				<figure class="column">
+					<figcaption><strong>Ontology at 50%</strong></figcaption>
+					<a href="./ontologiesOntView/slider/pizza50RL.png">
+						<img src="./ontologiesOntView/slider/pizza50RL.png" alt="Ontology at 50% RL">
+					</a>
+				</figure>
+			</div>
+			
+			<hr style="border: 1px solid lightgray; margin: 20px 0;">
+			
+		</dl>
+	</dd>
+</dl>
+
+</body>
+
+</html>
